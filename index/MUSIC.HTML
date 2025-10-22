@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<link rel="stylesheet" type="text/css" href="style.css">
+	<script>
+		var context = new AudioContext()
+	</script>
+</head>
+
+<body>
+	
+	<div id = 'topbar'>
+		<img id ='steve' src='comp.png'/>
+		<p> Привет, я - Федар! Приветствую тебя на моем сайте! </p>
+	</div>
+	
+	<div id = 'mainsection'>
+		<img class = 'noteblock' id='note1' src = 'note.jpg'/>
+		<img class = 'noteblock' id='note2' src = 'note.jpg'/>
+		<img class = 'noteblock' id='note3' src = 'note.jpg'/>
+		<img class = 'noteblock' id='note4' src = 'note.jpg'/>
+		<img class = 'noteblock' id='note5' src = 'note.jpg'/>
+		<img class = 'noteblock' onclick=playNote(130) src = 'note.jpg'/>
+		<img class = 'noteblock' onclick=playNote(146) src = 'note.jpg'/>
+		<img class = 'noteblock' onclick=playNote(164) src = 'note.jpg'/>
+		<img class = 'noteblock' onclick=playNote(174) src = 'note.jpg'/>
+		<img class = 'noteblock' onclick=playNote(195,390) src = 'note.jpg'/>
+	<div>
+	
+</body>
+
+<script>
+
+	showNumder(5);
+	
+	function showNomber(nomber){
+	
+		window.alert("Ты ввел: "+number);
+		
+	}
+
+	function playNote(frequency){
+		
+		var o = context.createOscillator()
+		var  g = context.createGain()
+		o.connect(g)
+		g.connect(context.destination)
+		o.type = 'triangle';
+		
+		var o = context.createOscillator()
+		var g = context.createGain()
+		o.connect(g)
+		g.connect(context.destination)
+		o.type = 'sawtooth';
+		
+		var o2 = context.createOscillator()
+		var g2 = context.createGain()
+		o.connect(g2)
+		g.connect(context.destination)
+		o.type = 'sawtooth';
+		
+		o.start(0);
+		o2.start(0);
+		
+		o.frecuency.value = frecuency;
+		o2.frecuency.value = frecuency;
+		
+		var notelength = 5;
+		
+		g.gain.exponentialRampToValueAtTime(0.00001, context.correntTime + notelength)
+		g2.gain.exponentialRampToValueAtTime(0.00001, context.correntTime + notelength)
+
+	}
+	
+	function playNote(frequency, frequency2){
+	
+		var o = context.createOscillator()
+		var  g = context.createGain()
+		o.connect(g)
+		g.connect(context.destination)
+		o.type = 'sawtooth';
+		
+		var o2 = context.createOscillator()
+		var  g2 = context.createGain()
+		o2.connect(g2)
+		g2.connect(context.destination)
+		o2.type = 'sawtooth';
+		
+		o.start(0);
+		o2.start(0);
+		
+		o.frecuency.value = frecuency;
+		o2.frecuency.value = frecuency2;
+		
+		
+		
+	}
+	
+</script>
+
+</html>

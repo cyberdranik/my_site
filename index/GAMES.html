@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+	<script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
+	<script src="https://ajax.googleapis.com/ajax/libs/jqueryui/
+							1.12.1/jquery-ui.min.js"></script>
+	<link rel="stylesheet" type="text/css" href="style.css">
+</head>
+
+<body>
+
+	<button id="mainbutton" onclick="createShape()">Создать фигуру</button>
+
+</body>
+
+<script>
+
+		var circle = 0; // Initialize the counter
+		
+		var shapeCount = 0; // Initialize the counter
+
+	function createShape() {
+    // Случайное значение от 1 до 100
+    circle = Math.floor(Math.random() * 100) + 1;
+
+		shapeCount++; // Увеличиваем счётчик фигур
+
+		var size = Math.floor((Math.random() * 100) + 5);
+		var colors = ["red", "green", "yellow", "purple"];
+		var randomColor = colors[Math.floor(Math.random() * colors.length)];
+
+		var shapeID = 'shape' + shapeCount;
+
+		$('body').append("<div id='" + shapeID + "'></div>");
+
+		$('#' + shapeID).css("width", size + "px");
+		$('#' + shapeID).css("min-height", size + "px");
+		$('#' + shapeID).css("background-color", randomColor);
+
+		$('#' + shapeID).draggable();
+
+		var isCircle = Math.random() < 0.2; // 0.2 = 20%
+
+		if (isCircle) {
+			$('#' + shapeID).css("border-radius", "50%");
+		}
+	}
+	
+</script>
+
+</html>

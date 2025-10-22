@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<link rel="stylesheet" type="text/css" href="style.css">
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
+<link rel="stylesheet" href="https:://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/themes/smoothness/jquery-ui.css">
+</head>
+
+<body>
+
+	<div id = 'topbar'>
+		<p>	Привет, я - Федар! Приветствую тебя на моем сайте! </p>
+	</div>
+	
+	<div id = 'mainsection'>
+	
+		<img id='chicken' class='chickenAnimation' src='chicken.jpg'/>
+		<img id='creeper' class='chickenAnimation' src='creeper.jpg'/>
+		
+	</div>
+	
+</body>
+
+<SCRIPT>
+
+$('#creeper').click(function(){
+
+	$('#creeper').addClass('defeated');
+	
+	window.setTimeout(function(){
+
+		$( '#creeper').remove();
+		$("#chicken").removeClass( "chickenAnimation" );
+		$("#chicken").css("-webkit-animtion-play-state", "pause");
+
+	},350);
+	
+});
+
+$('#chicken').click(function(){
+
+	$('#mainsection').append("<img class = 'egg' src='egg.png'/>");
+	
+	$('.egg').draggable();
+	
+	$('.egg:last-child').effect( "bounce", "slow" );
+	
+	var eggCount = 0;
+})
+
+$('p').resizable();
+
+$('#topbar').dropable({
+	drop: function(){
+		eggCount = eggCount+1;
+		$("p").html("количество яиц: "+eggCount+" шт.");
+	}
+});
+
+</SCRIPT>
+</html>

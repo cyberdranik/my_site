@@ -1,0 +1,5 @@
+$('#creeper').click(function(){
+
+	$('#creeper').addClass('defeated');
+	
+});

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="style.css">
+	<link rel="stylesheet" href="https:://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/themes/smoothness/jquery-ui.css">
+	<link rel="stylesheet" href="https:://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/themes/smoothness/jquery-ui.css">
+	<script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
+</head>
+
+<body>
+    <button id="mainbutton" class="gameinfo" onclick="startGame()">Старт!</button>
+    <p id="timer" class="gameinfo"></p>
+    <p id="scoreboard" class="gameinfo"></p>
+    <p id="highscore" class="gameinfo"></p>
+    
+    <div id="gamearea"></div>
+    
+</body>
+
+<script>
+
+    var highscore = 0;
+    var score = 0;  
+    var gameLength;
+    var round;
+    var monsterCount = 0;
+	
+	function chooseCreature(monsterCount){
+		
+			var creature = Math.floor((Math.random() * 10)+1);
+			
+			if(creature >5){
+			
+				$('#gamearea').append("<img src = 'chicken.jpg' class = 'chicken' id = '"+monsterCount+"'/>")
+				
+			}
+			
+	}
+
+    function startGame() {
+        document.getElementById("mainbutton").disabled = true;
+        $('#mainbutton').css("background-color", "gray");
+
+        gameLength = 60;  
+        score = 0;  
+        monsterCount = 0;
+        
+        round = setInterval(function() {
+            gameLength = gameLength - 1;
+
+            document.getElementById("timer").innerHTML = gameLength+" секунд осталось";
+            document.getElementById("scoreboard").innerHTML = "твой счет: "+ score ;
+            document.getElementById("highscore").innerHTML = "лучший результат: "+highscore ;
+
+            if (gameLength <= 0) {
+                clearInterval(round);
+                if (score > highscore) {
+                    highscore = score;  
+                }
+                document.getElementById("mainbutton").disabled = false;
+                $('#mainbutton').css("background-color", "green");
+            }
+        }, 1000);
+       
+        var monsterInterval = setInterval(function() {
+            if (gameLength > 0) {
+				$('#'+monsterCount).remove();
+                monsterCount = monsterCount + 1;
+                var monsterID = "monster" + monsterCount;
+					$('#gamearea').append("<img src='creeper.jpg' id = '"+monsterCount+"'/>");
+						
+						monsterX = Math.floor((Math.random()*80)+1);
+						monsterY = Math.floor((Math.random()*20)+1);
+						
+						monstersize = Math.floor((Math.random()*6)+1);
+						
+						chooseCreature(monsterCount)
+						
+						$('#'+monsterCount).css("width", monstersize+"%");
+						$('#'+monsterCount).css("margin-left", monsterX+"%");
+						$('#'+monsterCount).css("margin-top", monsterY+"%");
+						$('#'+monsterCount).css("width", "8%");
+						
+                $('#' + monsterCount).click(function() {
+				
+					$('#'+monsterCount).effect( "pulsate", "slow" )
+                    score = score + 10;
+					
+					if(score>highscore){
+						highscore = score;
+					}
+					
+                })
+				$('.chicken').click(function() {
+				
+					$('#'+monsterCount).effect( "bounce", "slow" )
+					score = score-10;
+					
+				})
+            } else {
+                clearInterval(monsterInterval); 
+				$('#gamearea').empty();
+            }
+        }, 2000);
+    }
+
+</script>
+
+</html>
